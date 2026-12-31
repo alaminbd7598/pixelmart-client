@@ -159,7 +159,7 @@ export default async function HomePage() {
         <section className="section border-y border-base-300 bg-base-100">
           <Reveal className="shell">
             <SectionHead title="What buyers say" text="Only people who bought a product can review it." />
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className={`grid gap-6 sm:grid-cols-2 ${reviews.length % 3 === 1 ? "" : "lg:grid-cols-3"}`}>
               {reviews.map((review) => (
                 <li key={review._id} className="flex">
                   <figure className="flex w-full flex-col rounded-box border border-base-300 bg-base-200 p-6">
