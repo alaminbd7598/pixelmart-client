@@ -93,7 +93,7 @@
     transform: translateY(-1px);
   }
   .btn:not(:disabled):active {
-    transform: translateY(0);
+    transform: translateY(1px);
   }
   .input,
   .select,
@@ -107,11 +107,326 @@
   }
 }
 
+/* ---------- Depth and movement ---------- */
+
+/* Filled buttons have a visible edge and go down when they are pressed. */
+.btn:is(.btn-primary, .btn-accent, .btn-error):not(.btn-outline, .btn-circle, .btn-ghost, .join-item) {
+  --edge: 3px;
+  box-shadow: 0 var(--edge) 0 color-mix(in oklab, var(--btn-color, var(--color-primary)) 68%, black);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease;
+}
+.btn:is(.btn-primary, .btn-accent, .btn-error):not(.btn-outline, .btn-circle, .btn-ghost, .join-item):hover:not(:disabled) {
+  --edge: 4px;
+}
+.btn:is(.btn-primary, .btn-accent, .btn-error):not(.btn-outline, .btn-circle, .btn-ghost, .join-item):active:not(:disabled) {
+  --edge: 0px;
+  transform: translateY(3px);
+}
+
+@layer components {
+  /* A box with a front, a right side and a top. */
+  .block-3d {
+    position: relative;
+    display: block;
+    width: var(--w);
+    height: var(--h);
+    transform-style: preserve-3d;
+  }
+  .face {
+    position: absolute;
+    display: block;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+  .face-front {
+    transform: translateZ(calc(var(--d) / 2));
+  }
+  .face-right {
+    /* 2px deeper than the box, so no gap shows along the edges. */
+    inset: 0 calc((var(--d) + 2px) / -2) 0 auto;
+    width: calc(var(--d) + 2px);
+    transform: rotateY(90deg);
+  }
+  .face-top {
+    inset: calc((var(--d) + 2px) / -2) 0 auto 0;
+    height: calc(var(--d) + 2px);
+    transform: rotateX(90deg);
+  }
+
+  .cube-stage {
+    display: block;
+    width: var(--s);
+    height: var(--s);
+    perspective: 600px;
+    pointer-events: none;
+  }
+  .cube {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(-24deg) rotateY(-32deg);
+  }
+  .cube-spin {
+    animation: cube-spin 16s linear infinite;
+  }
+  .cube-fast .cube-spin {
+    animation-duration: 2.4s;
+  }
+  .float-a {
+    animation: float 7s ease-in-out infinite;
+  }
+  .float-b {
+    animation: float 6s -2s ease-in-out infinite;
+  }
+  .float-c {
+    animation: float 8s -4s ease-in-out infinite;
+  }
+
+  /* Light from above the shelf. */
+  .hero-room {
+    background-image: radial-gradient(60rem 34rem at 78% 8%, #2b7350 0%, transparent 70%);
+  }
+  .hero-text > * {
+    animation: page-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .hero-text > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .hero-text > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .hero-text > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  .shelf-stage {
+    position: relative;
+    container-type: inline-size;
+    perspective: 1700px;
+  }
+  .shelf {
+    --w: 25cqw;
+    --h: 30cqw;
+    --d: 6cqw;
+    display: grid;
+    gap: 7cqw;
+    margin: 4cqw 7cqw 5cqw 5cqw;
+    transform-style: preserve-3d;
+  }
+  .shelf-row,
+  .shelf-items,
+  .shelf-item,
+  .shelf-link {
+    transform-style: preserve-3d;
+  }
+  .shelf-items {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 2cqw;
+  }
+  .shelf-item {
+    animation: put-on-shelf 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .shelf-link {
+    position: relative;
+    display: block;
+  }
+  .shelf-box {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .shelf-link:is(:hover, :focus-visible) .shelf-box {
+    transform: translateY(-2cqw) translateZ(6cqw) rotateY(9deg);
+  }
+  .shelf-shadow {
+    position: absolute;
+    inset: auto -4% calc(-7cqw + 1.5px) -4%;
+    height: 14cqw;
+    background: radial-gradient(closest-side, rgb(40 30 10 / 0.42), transparent);
+    transform: rotateX(90deg);
+  }
+  .shelf-board {
+    --w: 100%;
+    --h: max(1.9rem, 6cqw);
+    --d: 20cqw;
+  }
+  .shelf-board .face-front {
+    box-shadow: 0 0 0 1px #f1e6cf;
+  }
+  .shelf-label {
+    position: absolute;
+    inset: 100% -8% auto;
+    display: grid;
+    height: max(1.9rem, 6cqw);
+    place-items: center;
+    color: #3a2f14;
+    font-size: clamp(0.72rem, 2.7cqw, 0.95rem);
+    font-weight: 700;
+    white-space: nowrap;
+    transform: translateZ(calc(10cqw + 1px));
+  }
+  .shelf-link:is(:hover, :focus-visible) .shelf-label {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .art-group {
+    --w: min(100%, 13rem);
+    --d: 2.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.75rem;
+    padding: 1rem;
+    perspective: 1100px;
+  }
+  .art-group:not(.hidden) {
+    display: grid;
+  }
+  .art-float {
+    display: block;
+    transform-style: preserve-3d;
+    animation: box-float 8s ease-in-out infinite;
+  }
+  .art-float .block-3d {
+    aspect-ratio: 1;
+    margin-inline: auto;
+    transform: rotateX(-10deg) rotateY(-26deg);
+  }
+
+  /* A small raised key behind an icon. */
+  .icon-block {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: var(--radius-field);
+    background: var(--color-accent);
+    color: var(--color-accent-content);
+    box-shadow: 0 4px 0 #8d2c0e;
+  }
+
+  .tilt > * {
+    transition: box-shadow 0.25s ease;
+  }
+  .card-image {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    .tilt:hover > * {
+      box-shadow: 0 22px 34px -18px rgb(16 48 31 / 0.38);
+    }
+    .tilt:hover .card-image {
+      transform: scale(1.05);
+    }
+  }
+
+  .nav-link {
+    background: linear-gradient(currentColor, currentColor) 50% calc(100% - 0.3rem) / 0 2px no-repeat;
+    transition:
+      background-size 0.25s ease,
+      background-color 0.15s ease;
+  }
+  .nav-link:is(:hover, [aria-current="page"]) {
+    background-size: calc(100% - 1.5rem) 2px;
+  }
+
+  .page-in {
+    animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .gallery-image {
+    animation: gallery-in 0.4s ease backwards;
+  }
+  .stat-cell > * {
+    animation: page-in 0.5s calc(var(--i) * 45ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+/* Follows the scroll position without JavaScript. Older browsers simply show the content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(30%, 14rem);
+    }
+    .tip-in {
+      animation: tip-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(60%, 16rem);
+    }
+    .site-header {
+      animation: header-lift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 6rem;
+    }
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* Scroll movements never hide anything, so the page is complete when it is printed or captured. */
+@keyframes rise-in {
+  from {
+    transform: translateY(28px);
+  }
+}
+@keyframes tip-in {
+  from {
+    transform: perspective(900px) translateY(36px) rotateX(14deg);
+  }
+}
+@keyframes gallery-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+@keyframes header-lift {
+  to {
+    box-shadow: 0 10px 24px -16px rgb(16 48 31 / 0.45);
+  }
+}
+@keyframes put-on-shelf {
+  from {
+    opacity: 0;
+    transform: translateY(-14cqw) rotateX(-12deg);
+  }
+}
+@keyframes cube-spin {
+  from {
+    transform: rotateX(-24deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-24deg) rotateY(360deg);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes box-float {
+  50% {
+    transform: translateY(-10px) rotateY(7deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

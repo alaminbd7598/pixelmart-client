@@ -35,8 +35,8 @@ export function LoadError({ error, retry }: { error: unknown; retry: () => void 
 export function Stats({ items }: { items: { label: string; value: React.ReactNode; note?: string }[] }) {
   return (
     <dl className="panel grid grid-cols-2 gap-px overflow-hidden bg-base-300 md:grid-cols-4">
-      {items.map((item) => (
-        <div key={item.label} className="flex flex-col bg-base-100 p-5">
+      {items.map((item, index) => (
+        <div key={item.label} className="stat-cell flex flex-col bg-base-100 p-5" style={{ "--i": index } as React.CSSProperties}>
           <dt className="muted text-sm">{item.label}</dt>
           <dd className="mt-1 font-display text-2xl font-bold tabular-nums">{item.value}</dd>
           {item.note && <dd className="muted mt-0.5 text-sm">{item.note}</dd>}

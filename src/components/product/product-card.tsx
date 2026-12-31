@@ -29,7 +29,7 @@ export function ProductCard({ product, note }: { product: ProductCardData; note?
         <div className="relative">
           <Link href={href} tabIndex={-1} aria-hidden="true" className="block aspect-[4/3] overflow-hidden bg-base-300">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={product.thumbnail} alt="" loading="lazy" className="size-full object-cover" />
+            <img src={product.thumbnail} alt="" loading="lazy" className="card-image size-full object-cover" />
           </Link>
           {discount > 0 && (
             <span className="absolute left-3 top-3 rounded-md bg-accent px-2 py-1 text-xs font-bold text-accent-content">
@@ -99,7 +99,7 @@ export function ProductGrid({ products }: { products: ProductCardData[] }) {
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => (
-        <li key={product._id}>
+        <li key={product._id} className="tip-in">
           <ProductCard product={product} />
         </li>
       ))}
