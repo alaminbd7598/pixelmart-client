@@ -26,7 +26,7 @@ export function MonthlyBars({ data, field, label, currency = false }: { data: Ro
             <XAxis dataKey="month" tickFormatter={monthName} {...axis} />
             <YAxis width={48} allowDecimals={false} tickFormatter={currency ? compactUsd : undefined} {...axis} />
             <Tooltip {...tooltip} labelFormatter={(value) => monthName(String(value))} formatter={(value) => [currency ? money(Number(value)) : value, label]} />
-            <Bar dataKey={field} name={label} fill="#15482f" radius={[4, 4, 0, 0]} maxBarSize={44} />
+            <Bar isAnimationActive={false} dataKey={field} name={label} fill="#15482f" radius={[4, 4, 0, 0]} maxBarSize={44} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -43,7 +43,7 @@ export function MonthlyLine({ data, field, label }: { data: Row[]; field: string
           <XAxis dataKey="month" tickFormatter={monthName} padding={{ left: 12, right: 12 }} {...axis} />
           <YAxis width={40} allowDecimals={false} {...axis} />
           <Tooltip {...tooltip} labelFormatter={(value) => monthName(String(value))} formatter={(value) => [value, label]} />
-          <Line dataKey={field} name={label} stroke="#c5431a" strokeWidth={2.5} dot={{ r: 4, fill: "#c5431a" }} />
+          <Line isAnimationActive={false} dataKey={field} name={label} stroke="#c5431a" strokeWidth={2.5} dot={{ r: 4, fill: "#c5431a" }} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -60,7 +60,7 @@ export function CategoryBars({ data }: { data: { name: string; count: number }[]
           <XAxis type="number" hide allowDecimals={false} />
           <YAxis type="category" dataKey="name" width={160} {...axis} />
           <Tooltip {...tooltip} formatter={(value) => [value, "Products"]} />
-          <Bar dataKey="count" fill="#15482f" radius={[0, 4, 4, 0]} maxBarSize={20} label={{ position: "right", fill: "#1b2a22", fontSize: 13 }} />
+          <Bar isAnimationActive={false} dataKey="count" fill="#15482f" radius={[0, 4, 4, 0]} maxBarSize={20} label={{ position: "right", fill: "#1b2a22", fontSize: 13 }} />
         </BarChart>
       </ResponsiveContainer>
     </div>
