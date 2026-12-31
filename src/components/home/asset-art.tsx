@@ -1,12 +1,24 @@
+import { Block } from "@/components/ui/solid";
+
 export type ArtKind = "template" | "kit" | "code" | "illustration" | "ebook" | "slides";
 
 const backgrounds: Record<ArtKind, string> = {
-  template: "#15482f",
+  template: "#2f7350",
   kit: "#f0b93a",
   code: "#1f2f3f",
   illustration: "#e9764a",
   ebook: "#dcebd9",
   slides: "#8fb8c9",
+};
+
+/** The right and the top side of each box, in a darker and a lighter shade of the front. */
+const sides: Record<ArtKind, [string, string]> = {
+  template: ["#1b4d34", "#4b9a70"],
+  kit: ["#bb8916", "#f9d778"],
+  code: ["#111c27", "#3c536a"],
+  illustration: ["#b14e27", "#f5a07f"],
+  ebook: ["#a9c4a5", "#f1f8ef"],
+  slides: ["#5f8b9d", "#b9d6e1"],
 };
 
 /** Small drawings of what each kind of file looks like. Plain shapes on an 8-unit grid. */
@@ -97,12 +109,32 @@ const art: Record<ArtKind, React.ReactNode> = {
   ),
 };
 
-export function ArtTile({ kind, className = "" }: { kind: ArtKind; className?: string }) {
+function ArtSvg({ kind }: { kind: ArtKind }) {
   return (
-    <div className={`overflow-hidden rounded-box ${className}`} style={{ background: backgrounds[kind] }}>
-      <svg viewBox="0 0 160 160" className="size-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        {art[kind]}
-      </svg>
+    <svg viewBox="0 0 160 160" className="size-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {art[kind]}
+    </svg>
+  );
+}
+
+/** The same drawing on the front of a solid box. The caller gives --w, --h and --d. */
+export function ArtBox({ kind, className }: { kind: ArtKind; className?: string }) {
+  return (
+    <Block front={backgrounds[kind]} side={sides[kind][0]} top={sides[kind][1]} className={className}>
+      <ArtSvg kind={kind} />
+    </Block>
+  );
+}
+
+/** Two or four boxes that float beside a text. */
+export function ArtGroup({ kinds, className = "" }: { kinds: ArtKind[]; className?: string }) {
+  return (
+    <div className={`art-group ${className}`} aria-hidden="true">
+      {kinds.map((kind, index) => (
+        <span key={kind} className="art-float" style={{ animationDelay: `${index * -1.7}s` }}>
+          <ArtBox kind={kind} />
+        </span>
+      ))}
     </div>
   );
 }
