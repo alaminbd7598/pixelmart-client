@@ -9,7 +9,7 @@ import { passwordProblem } from "./password";
 const globalForMongo = globalThis as unknown as { mongo?: MongoClient };
 const client = (globalForMongo.mongo ??= new MongoClient(
   process.env.MONGODB_URI || "mongodb://127.0.0.1:27017",
-  { maxPoolSize: 5, serverSelectionTimeoutMS: 8000 },
+  { maxPoolSize: 5, maxIdleTimeMS: 60_000, socketTimeoutMS: 15_000, serverSelectionTimeoutMS: 8000 },
 ));
 const db = client.db(process.env.DB_NAME || "pixelmart");
 
