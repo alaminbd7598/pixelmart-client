@@ -51,7 +51,7 @@ export function CompareTable() {
               {products.data.map((product) => (
                 <th key={product._id} scope="col" className="whitespace-normal">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={product.thumbnail} alt="" className="aspect-[4/3] w-full rounded-field object-cover" />
+                  <img src={product.thumbnail} alt="" className="aspect-[4/3] w-full max-w-72 rounded-field object-cover" />
                   <span className="mt-3 block text-base font-semibold text-base-content">{product.name}</span>
                   <span className="mt-3 flex flex-wrap gap-2">
                     <Link href={`/products/${product.slug}`} className="btn btn-primary btn-sm">
