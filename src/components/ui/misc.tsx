@@ -68,14 +68,15 @@ export function SectionHead({
   link?: { href: string; label: string };
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 lg:mb-10">
+    <div className="mb-5 flex items-end justify-between gap-4 sm:mb-8 lg:mb-10">
       <div className="max-w-2xl">
         <h2 className="heading">{title}</h2>
-        {text && <p className="muted mt-3 text-pretty leading-relaxed">{text}</p>}
+        {text && <p className="muted mt-1.5 text-pretty leading-relaxed sm:mt-3">{text}</p>}
       </div>
       {link && (
-        <Link href={link.href} className="btn btn-outline btn-primary">
-          {link.label}
+        <Link href={link.href} className="btn btn-outline btn-primary shrink-0 max-sm:btn-sm" aria-label={link.label}>
+          <span className="sm:hidden">See all</span>
+          <span className="max-sm:hidden">{link.label}</span>
         </Link>
       )}
     </div>

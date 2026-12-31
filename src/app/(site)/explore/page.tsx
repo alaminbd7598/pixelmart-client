@@ -33,9 +33,9 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
   const { items = [], meta = { total: 0, page: 1, totalPages: 1, pageSize: 9 } } = result ?? {};
 
   return (
-    <div className="shell section">
+    <div className="shell pb-12 pt-6 lg:py-20">
       <h1 className="heading">Explore Products</h1>
-      <p className="muted mb-6 mt-2" aria-live="polite">
+      <p className="muted mb-4 mt-1 lg:mb-6 lg:mt-2" aria-live="polite">
         {query.search
           ? `${plural(meta.total, "result")} for “${query.search}”`
           : `${plural(meta.total, "product")} checked and approved by our team`}

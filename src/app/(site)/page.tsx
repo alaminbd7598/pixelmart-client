@@ -61,7 +61,7 @@ export default async function HomePage() {
               text="The best rated products in the shop right now."
               link={{ href: "/explore", label: "See all products" }}
             />
-            <ProductGrid products={featured} />
+            <ProductGrid products={featured} swipe />
           </Reveal>
         </section>
       )}
@@ -116,11 +116,11 @@ export default async function HomePage() {
         <section className="section border-y border-base-300 bg-secondary">
           <Reveal className="shell">
             <SectionHead title="Featured creators" text="Meet the people behind the most popular files." />
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="swipe-row grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
               {creators.map((creator) => (
                 <li key={creator._id} className="tip-in">
                   <HoverCard className="h-full">
-                    <Link href={`/creators/${creator._id}`} className="panel flex h-full flex-col items-center p-6 text-center">
+                    <Link href={`/creators/${creator._id}`} className="panel flex h-full flex-col items-center p-4 sm:p-6 text-center">
                       <Avatar name={creator.name} image={creator.image} className="size-20 text-xl" />
                       <span className="mt-4 font-display text-lg font-semibold">{creator.name}</span>
                       <span className="muted mt-1 text-sm">{plural(creator.productCount, "published product")}</span>
@@ -161,7 +161,7 @@ export default async function HomePage() {
         <section className="section border-y border-base-300 bg-base-100">
           <Reveal className="shell">
             <SectionHead title="What buyers say" text="Only people who bought a product can review it." />
-            <ul className={`grid gap-6 sm:grid-cols-2 ${reviews.length % 3 === 1 ? "" : "lg:grid-cols-3"}`}>
+            <ul className={`swipe-row swipe-wide grid gap-3 sm:grid-cols-2 sm:gap-6 ${reviews.length % 3 === 1 ? "" : "lg:grid-cols-3"}`}>
               {reviews.map((review) => (
                 <li key={review._id} className="tip-in flex">
                   <figure className="flex w-full flex-col rounded-box border border-base-300 bg-base-200 p-6">
@@ -192,7 +192,7 @@ export default async function HomePage() {
               text="Fresh files that just passed our review."
               link={{ href: "/explore?sort=recent", label: "See what is new" }}
             />
-            <ProductGrid products={recent.slice(0, 3)} />
+            <ProductGrid products={recent.slice(0, 3)} swipe />
           </Reveal>
         </section>
       )}

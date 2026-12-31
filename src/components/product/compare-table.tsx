@@ -42,10 +42,10 @@ export function CompareTable() {
   return (
     <>
       <div className="panel overflow-x-auto">
-        <table className="table min-w-[44rem] table-fixed">
+        <table className="table min-w-[34rem] table-fixed sm:min-w-[44rem]">
           <thead>
             <tr className="align-top">
-              <th scope="col" className="w-32">
+              <th scope="col" className="sticky left-0 z-10 w-24 bg-base-100 sm:w-32">
                 <span className="sr-only">Detail</span>
               </th>
               {products.data.map((product) => (
@@ -68,7 +68,7 @@ export function CompareTable() {
           <tbody className="text-base">
             {rows.map((row) => (
               <tr key={row.label} className="align-top">
-                <th scope="row" className="font-semibold">
+                <th scope="row" className="sticky left-0 z-10 bg-base-100 font-semibold max-sm:text-sm">
                   {row.label}
                 </th>
                 {products.data.map((product) => (
