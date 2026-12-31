@@ -38,8 +38,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   ];
 
   return (
-    <div className="shell py-8 lg:py-12">
-      <nav aria-label="Breadcrumb" className="muted mb-6 text-sm">
+    <div className="shell pb-10 lg:py-12">
+      <nav aria-label="Breadcrumb" className="muted mb-6 text-sm max-lg:hidden">
         <Link href="/explore" className="hover:underline">
           Explore Products
         </Link>{" "}
@@ -49,14 +49,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </Link>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr] lg:gap-10">
         <div className="min-w-0">
           <Gallery images={[...new Set([product.thumbnail, ...product.previews])]} name={product.name} />
         </div>
         <div>
           <div className="lg:sticky lg:top-24">
             <h1 className="heading">{product.name}</h1>
-            <p className="mt-3 text-pretty text-lg leading-relaxed">{product.shortDescription}</p>
+            <p className="mt-2 text-pretty lg:mt-3 lg:text-lg leading-relaxed">{product.shortDescription}</p>
             <div className="mt-4">
               <Rating value={product.ratingAvg} count={product.ratingCount} />
             </div>
@@ -84,7 +84,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </div>
       </div>
 
-      <section className="mt-14 max-w-3xl">
+      <section className="mt-10 max-w-3xl lg:mt-14">
         <h2 className="heading">About this product</h2>
         <p className="mt-5 whitespace-pre-line text-pretty leading-relaxed">{product.description}</p>
         {product.releaseNote && (
@@ -104,14 +104,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </ul>
       </section>
 
-      <div className="mt-14 border-t border-base-300 pt-12">
+      <div className="mt-10 border-t border-base-300 pt-8 lg:mt-14 lg:pt-12">
         <ProductReviews product={product} />
       </div>
 
       {related.length > 0 && (
-        <section className="mt-14 border-t border-base-300 pt-12">
+        <section className="mt-10 border-t border-base-300 pt-8 lg:mt-14 lg:pt-12">
           <SectionHead title={`More in ${product.category?.name}`} />
-          <ProductGrid products={related} />
+          <ProductGrid products={related} swipe />
         </section>
       )}
     </div>

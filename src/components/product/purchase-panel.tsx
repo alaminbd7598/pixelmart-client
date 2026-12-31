@@ -9,6 +9,8 @@ import { useSession } from "@/lib/auth-client";
 import { loginUrl } from "@/lib/format";
 import type { ProductDetail, Review } from "@/lib/types";
 import { useCompare, useSavedList } from "@/lib/use-cart";
+import { ActionBar } from "@/components/layout/action-bar";
+import { Price } from "@/components/ui/misc";
 import { DownloadButton } from "./download-button";
 
 export const useOwnership = (productId: string) => {
@@ -45,6 +47,9 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
     );
   }
 
+  const buyNow = () => router.push(session ? checkout : loginUrl(checkout));
+  const addToCart = () =>
+    session ? cart.change.mutate({ id: product._id, add: true }) : router.push(loginUrl(page));
   const staff = session && session.user.role !== "buyer";
   return (
     <div className="space-y-3">
@@ -58,30 +63,49 @@ export function PurchasePanel({ product }: { product: ProductDetail }) {
         <>
           <button
             type="button"
-            className="btn btn-accent btn-lg w-full"
+            className="btn btn-accent btn-lg w-full max-lg:hidden"
             disabled={isPending}
-            onClick={() => router.push(session ? checkout : loginUrl(checkout))}
+            onClick={buyNow}
           >
             Buy Now
           </button>
           {inCart ? (
-            <Link href="/cart" className="btn btn-outline btn-primary btn-lg w-full">
+            <Link href="/cart" className="btn btn-outline btn-primary btn-lg w-full max-lg:hidden">
               <ShoppingBag className="size-5" /> View cart
             </Link>
           ) : (
             <button
               type="button"
-              className="btn btn-outline btn-primary btn-lg w-full"
+              className="btn btn-outline btn-primary btn-lg w-full max-lg:hidden"
               disabled={isPending || cart.change.isPending}
-              onClick={() =>
-                session
-                  ? cart.change.mutate({ id: product._id, add: true })
-                  : router.push(loginUrl(page))
-              }
+              onClick={addToCart}
             >
               <ShoppingBag className="size-5" /> Add to Cart
             </button>
           )}
+          <ActionBar>
+            <span className="mr-auto min-w-0 leading-tight">
+              <Price price={product.price} discountPrice={product.discountPrice} />
+            </span>
+            {inCart ? (
+              <Link href="/cart" className="btn btn-outline btn-primary">
+                <ShoppingBag className="size-5" /> Cart
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-outline btn-primary"
+                aria-label="Add to Cart"
+                disabled={isPending || cart.change.isPending}
+                onClick={addToCart}
+              >
+                <ShoppingBag className="size-5" /> Add
+              </button>
+            )}
+            <button type="button" className="btn btn-accent" disabled={isPending} onClick={buyNow}>
+              Buy Now
+            </button>
+          </ActionBar>
         </>
       )}
       <div className="flex gap-2">

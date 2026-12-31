@@ -4,6 +4,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { Lock } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { ActionBar } from "@/components/layout/action-bar";
 import { Empty } from "@/components/ui/misc";
 import { api, errorText } from "@/lib/api";
 import { money, plural } from "@/lib/format";
@@ -79,8 +80,8 @@ export function CheckoutView({ productId, email }: { productId?: string; email: 
   }
   const busy = pay.isPending || pay.isSuccess;
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[1.7fr_1fr]">
-      <section className="panel p-6">
+    <div className="grid items-start gap-5 lg:gap-8 lg:grid-cols-[1.7fr_1fr]">
+      <section className="panel p-5 sm:p-6">
         <h2 className="text-xl font-bold">{plural(items.length, "product")}</h2>
         {(alreadyOwned.length > 0 || unavailable > 0) && (
           <p className="mt-3 rounded-field bg-warning/20 px-4 py-3">
@@ -96,10 +97,10 @@ export function CheckoutView({ productId, email }: { productId?: string; email: 
           ))}
         </ul>
       </section>
-      <section className="panel p-6">
+      <section className="panel p-5 sm:p-6">
         <h2 className="mb-5 text-xl font-bold">Order summary</h2>
         <OrderSummary {...quote.data} />
-        <button type="button" className="btn btn-accent btn-lg mt-6 w-full" disabled={busy} onClick={() => pay.mutate()}>
+        <button type="button" className="btn btn-accent btn-lg mt-6 w-full max-lg:hidden" disabled={busy} onClick={() => pay.mutate()}>
           <Lock className="size-4" />
           {busy ? "Opening secure payment…" : `Pay ${money(quote.data.total)}`}
         </button>
@@ -107,6 +108,12 @@ export function CheckoutView({ productId, email }: { productId?: string; email: 
           You pay by card on Stripe&apos;s secure page as {email}.
         </p>
       </section>
+      <ActionBar>
+        <button type="button" className="btn btn-accent btn-lg w-full" disabled={busy} onClick={() => pay.mutate()}>
+          <Lock className="size-4" />
+          {busy ? "Opening secure payment…" : `Pay ${money(quote.data.total)}`}
+        </button>
+      </ActionBar>
     </div>
   );
 }
