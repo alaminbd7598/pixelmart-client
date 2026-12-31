@@ -1,7 +1,7 @@
 import { Download, FileSearch, ShieldCheck, Wallet } from "lucide-react";
 import Link from "next/link";
 import { AiFinder } from "@/components/home/ai-finder";
-import { ArtTile } from "@/components/home/asset-art";
+import { ArtGroup } from "@/components/home/asset-art";
 import { Hero } from "@/components/home/hero";
 import { ProductGrid } from "@/components/product/product-card";
 import { Avatar, SectionHead, Stars } from "@/components/ui/misc";
@@ -86,7 +86,7 @@ export default async function HomePage() {
             />
             <ol className="grid gap-4 lg:grid-cols-2">
               {trending.map((product, index) => (
-                <li key={product._id}>
+                <li key={product._id} className="tip-in">
                   <HoverCard>
                     <Link href={`/products/${product.slug}`} className="panel flex items-center gap-4 p-4 sm:gap-6">
                       <span className="w-8 text-center font-display text-4xl font-bold text-primary/40" aria-hidden="true">
@@ -118,7 +118,7 @@ export default async function HomePage() {
             <SectionHead title="Featured creators" text="Meet the people behind the most popular files." />
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {creators.map((creator) => (
-                <li key={creator._id}>
+                <li key={creator._id} className="tip-in">
                   <HoverCard className="h-full">
                     <Link href={`/creators/${creator._id}`} className="panel flex h-full flex-col items-center p-6 text-center">
                       <Avatar name={creator.name} image={creator.image} className="size-20 text-xl" />
@@ -145,10 +145,12 @@ export default async function HomePage() {
             {reasons.map(({ icon: Icon, title, text }) => (
               <div key={title}>
                 <dt className="flex items-center gap-3 font-display text-lg font-semibold">
-                  <Icon className="size-6 text-accent" aria-hidden="true" />
+                  <span className="icon-block" aria-hidden="true">
+                    <Icon className="size-5" />
+                  </span>
                   {title}
                 </dt>
-                <dd className="muted mt-2 text-pretty leading-relaxed">{text}</dd>
+                <dd className="muted mt-3 text-pretty leading-relaxed">{text}</dd>
               </div>
             ))}
           </dl>
@@ -161,7 +163,7 @@ export default async function HomePage() {
             <SectionHead title="What buyers say" text="Only people who bought a product can review it." />
             <ul className={`grid gap-6 sm:grid-cols-2 ${reviews.length % 3 === 1 ? "" : "lg:grid-cols-3"}`}>
               {reviews.map((review) => (
-                <li key={review._id} className="flex">
+                <li key={review._id} className="tip-in flex">
                   <figure className="flex w-full flex-col rounded-box border border-base-300 bg-base-200 p-6">
                     <Stars value={review.rating} />
                     <blockquote className="mt-4 line-clamp-5 text-pretty leading-relaxed">{review.comment}</blockquote>
@@ -200,7 +202,7 @@ export default async function HomePage() {
           <SectionHead title="How it works" />
           <ol className="grid gap-8 lg:grid-cols-3">
             {steps.map((step, index) => (
-              <li key={step.title} className="border-t-4 border-primary pt-5">
+              <li key={step.title} className="tip-in border-t-4 border-primary pt-5">
                 <h3 className="text-xl font-bold">
                   <span className="mr-2 text-accent">{index + 1}</span>
                   {step.title}
@@ -212,7 +214,7 @@ export default async function HomePage() {
         </Reveal>
       </section>
 
-      <section className="bg-primary text-primary-content">
+      <section className="hero-room overflow-clip bg-primary text-primary-content">
         <Reveal className="shell grid items-center gap-10 py-14 lg:grid-cols-[1.4fr_1fr] lg:py-20">
           <div>
             <h2 className="heading">Sell the files you already make</h2>
@@ -224,10 +226,7 @@ export default async function HomePage() {
               Become a Seller
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4" aria-hidden="true">
-            <ArtTile kind="kit" className="aspect-square" />
-            <ArtTile kind="illustration" className="aspect-square" />
-          </div>
+          <ArtGroup kinds={["kit", "illustration"]} />
         </Reveal>
       </section>
     </>

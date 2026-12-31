@@ -37,7 +37,7 @@ export function Navbar({ initialUser }: { initialUser: NavUser | null }) {
         href={href}
         onClick={close}
         aria-current={active ? "page" : undefined}
-        className={`rounded-field px-3 py-2 font-medium transition-colors hover:bg-base-200 ${active ? "text-accent" : ""}`}
+        className={`nav-link rounded-field px-3 py-2 font-medium transition-colors hover:bg-base-200 ${active ? "text-accent" : ""}`}
       >
         {label}
       </Link>
@@ -45,7 +45,7 @@ export function Navbar({ initialUser }: { initialUser: NavUser | null }) {
   });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-base-300 bg-base-100">
+    <header className="site-header sticky top-0 z-40 border-b border-base-300 bg-base-100">
       <div className="shell flex h-16 items-center gap-6">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
@@ -111,7 +111,7 @@ export function Navbar({ initialUser }: { initialUser: NavUser | null }) {
         </div>
       </div>
       {open && (
-        <div id="mobile-menu" className="border-t border-base-300 bg-base-100 lg:hidden">
+        <div id="mobile-menu" className="page-in border-t border-base-300 bg-base-100 lg:hidden">
           <nav className="shell flex flex-col gap-1 py-4" aria-label="Main">
             {links}
             <div className="mt-3 grid grid-cols-2 gap-2">

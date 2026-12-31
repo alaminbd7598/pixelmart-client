@@ -8,7 +8,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
     <div>
       <div className="panel aspect-[4/3] overflow-hidden bg-base-300">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={images[current]} alt={`${name}, image ${current + 1}`} className="size-full object-cover" />
+        <img key={images[current]} src={images[current]} alt={`${name}, image ${current + 1}`} className="gallery-image size-full object-cover" />
       </div>
       {images.length > 1 && (
         <ul className="mt-3 grid grid-cols-5 gap-3">
