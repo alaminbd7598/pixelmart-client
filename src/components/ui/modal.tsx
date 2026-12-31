@@ -25,7 +25,7 @@ export function Modal({
     <dialog
       ref={ref}
       aria-labelledby={id}
-      className="modal"
+      className="modal modal-bottom sm:modal-middle"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -34,7 +34,8 @@ export function Modal({
         if (event.target === ref.current) onClose();
       }}
     >
-      <div className={`modal-box ${wide ? "max-w-3xl" : "max-w-lg"}`}>
+      <div className={`modal-box sheet ${wide ? "max-w-3xl" : "max-w-lg"}`}>
+        <div className="sheet-handle sm:hidden" aria-hidden="true" />
         <div className="mb-5 flex items-start justify-between gap-4">
           <h2 id={id} className="text-xl font-bold">
             {title}

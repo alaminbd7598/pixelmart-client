@@ -26,9 +26,9 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-neutral text-neutral-content">
-      <div className="shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.4fr]">
-        <div>
+    <footer className="site-footer mt-auto bg-neutral text-neutral-content">
+      <div className="shell grid grid-cols-2 gap-x-6 gap-y-8 py-9 sm:gap-10 sm:py-14 lg:grid-cols-[2fr_1fr_1fr_1.4fr]">
+        <div className="max-sm:col-span-2">
           <Logo light />
           <p className="mt-4 max-w-xs text-pretty leading-relaxed text-neutral-content/80">
             A marketplace for templates, UI kits, code, graphics, e-books and slides, sold by the
@@ -49,7 +49,7 @@ export function Footer() {
             </ul>
           </nav>
         ))}
-        <div>
+        <div className="max-sm:col-span-2">
           <h2 className="text-base font-semibold tracking-normal">Contact</h2>
           <p className="mt-4">
             <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-white">

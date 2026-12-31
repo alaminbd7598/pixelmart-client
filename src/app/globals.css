@@ -69,10 +69,10 @@
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
 }
 @utility section {
-  @apply py-14 lg:py-20;
+  @apply py-10 lg:py-20;
 }
 @utility heading {
-  @apply font-display text-3xl font-bold leading-tight lg:text-4xl;
+  @apply font-display text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl;
 }
 @utility muted {
   color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
@@ -343,6 +343,220 @@
   }
   .stat-cell > * {
     animation: page-in 0.5s calc(var(--i) * 45ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+/* ---------- Phones and tablets: made for one thumb ---------- */
+
+@utility stack-panel {
+  @apply md:rounded-box md:border md:border-base-300 md:bg-base-100;
+}
+
+@layer components {
+  .tab-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--color-base-300);
+    background: var(--color-base-100);
+  }
+  .tab-item {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 3.75rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+    cursor: pointer;
+  }
+  .tab-icon {
+    position: relative;
+    display: grid;
+    width: 3.25rem;
+    height: 1.875rem;
+    place-items: center;
+    border-radius: 999px;
+    transition:
+      background-color 0.2s ease,
+      transform 0.15s ease;
+  }
+  .tab-item:active .tab-icon {
+    transform: scale(0.9);
+  }
+  .tab-item:is([aria-current="page"], [data-active]) {
+    color: var(--color-primary);
+  }
+  .tab-item:is([aria-current="page"], [data-active]) .tab-icon {
+    background: var(--color-secondary);
+  }
+  .tab-count {
+    position: absolute;
+    top: 0;
+    right: 0.5rem;
+    min-width: 1rem;
+    padding-inline: 0.25rem;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-accent-content);
+    font-size: 0.625rem;
+    line-height: 1rem;
+    text-align: center;
+  }
+
+  .action-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 41;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1rem calc(0.875rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-base-300);
+    background: var(--color-base-100);
+    box-shadow: 0 -12px 24px -20px rgb(16 48 31 / 0.5);
+  }
+  .action-bar-above {
+    bottom: calc(3.75rem + 1px + env(safe-area-inset-bottom));
+    z-index: 39;
+    padding-bottom: 0.875rem;
+  }
+
+  /* Categories in one line that can be swiped. It stays under the top bar while scrolling. */
+  .filter-bar {
+    position: sticky;
+    top: 3.5rem;
+    z-index: 30;
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.5rem -1rem 0;
+    padding: 0.625rem 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--color-base-200);
+  }
+  .filter-bar > * {
+    flex-shrink: 0;
+  }
+
+  .sheet-handle {
+    width: 2.5rem;
+    height: 0.25rem;
+    margin: -0.5rem auto 1rem;
+    border-radius: 999px;
+    background: var(--color-base-300);
+  }
+}
+
+@media (max-width: 63.99rem) {
+  /* Controls are 44px high, which is a comfortable size for a finger. */
+  [data-theme="pixelmart"] {
+    --size-field: 0.275rem;
+  }
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body:has(.tab-bar) {
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+  body:has(.action-bar-above) {
+    padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
+  }
+  body:has(.action-bar:not(.action-bar-above)) .tab-bar {
+    display: none;
+  }
+  /* Pages where someone buys or signs in end with their own button. "More" holds the footer links. */
+  body:has(.action-bar, input[type="password"]) .site-footer {
+    display: none;
+  }
+  /* Below 16px an iPhone zooms the page when a field is opened. */
+  .input,
+  .select,
+  .textarea {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .swipe-row {
+    display: flex;
+    margin-inline: -1rem;
+    padding: 0 1rem 0.5rem;
+    overflow-x: auto;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .swipe-row > * {
+    width: 11.25rem;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+  .swipe-wide > * {
+    width: 82%;
+  }
+  .sheet {
+    max-height: 88dvh;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+}
+
+/* Dashboard tables become one card for each row, so nothing has to be scrolled sideways. */
+@media (max-width: 47.99rem) {
+  .stack-table,
+  .stack-table tbody {
+    display: block;
+  }
+  .stack-table thead {
+    display: none;
+  }
+  .stack-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--color-base-300);
+    border-radius: var(--radius-box);
+    background: var(--color-base-100);
+  }
+  .stack-table td {
+    display: block;
+    min-width: 0;
+    padding: 0 !important;
+    border: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .stack-table td:is(:first-child, [data-label="Actions"], [data-label="Email"], [data-label="Transaction ID"], [data-label="Product"], [data-label="Buyer"], [data-label="Products"], [data-label="Comment"], [data-label="Review"]) {
+    grid-column: 1 / -1;
+  }
+  .stack-table td[data-label]:not(:first-child, [data-label="Actions"])::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.125rem;
+    font-size: 0.75rem;
+    color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+  }
+  .stack-table td[data-label="Actions"] {
+    padding-top: 0.75rem !important;
+    border-top: 1px solid var(--color-base-300);
+  }
+  .stack-table td[data-label="Actions"] > div {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .stack-table td[data-label="Actions"] .btn {
+    height: 2.5rem;
+    padding-inline: 0.875rem;
+    font-size: 0.875rem;
   }
 }
 

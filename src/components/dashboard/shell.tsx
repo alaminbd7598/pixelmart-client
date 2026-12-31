@@ -2,12 +2,12 @@
 
 import {
   BadgeDollarSign, Boxes, ChartColumn, CreditCard, Download, FolderTree, Heart, LayoutDashboard,
-  LogOut, Menu, MessageSquareText, PackagePlus, Receipt, Store, UserRound, Users, X,
+  LogOut, MessageSquareText, PackagePlus, Receipt, Store, UserRound, Users,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Logo } from "@/components/ui/logo";
+import { TabBar } from "@/components/layout/tab-bar";
+import { Logo, LogoMark } from "@/components/ui/logo";
 import { Avatar } from "@/components/ui/misc";
 import type { Role } from "@/lib/types";
 import { useLogout } from "@/lib/use-logout";
@@ -44,6 +44,28 @@ const menus = {
   ],
 } as const;
 
+/** The four pages of each menu that stay visible at the bottom of a phone. */
+const quick: Record<Role, { path: string; label: string }[]> = {
+  buyer: [
+    { path: "", label: "Overview" },
+    { path: "/purchases", label: "Purchases" },
+    { path: "/downloads", label: "Downloads" },
+    { path: "/wishlist", label: "Wishlist" },
+  ],
+  seller: [
+    { path: "", label: "Overview" },
+    { path: "/products", label: "Products" },
+    { path: "/products/add", label: "Add" },
+    { path: "/sales", label: "Sales" },
+  ],
+  admin: [
+    { path: "", label: "Overview" },
+    { path: "/products", label: "Products" },
+    { path: "/orders", label: "Orders" },
+    { path: "/users", label: "Users" },
+  ],
+};
+
 export function DashboardShell({
   role,
   user,
@@ -54,7 +76,6 @@ export function DashboardShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
   const logout = useLogout();
   const base = `/dashboard/${role}`;
   // The longest match wins, so "Add Product" does not also light up "My Products".
@@ -62,20 +83,13 @@ export function DashboardShell({
     .sort((a, b) => b[0].length - a[0].length)
     .find(([path]) => (path ? pathname.startsWith(base + path) : pathname === base));
 
+  const iconOf = (path: string) => menus[role].find((item) => item[0] === path)![2];
+
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[16.5rem_1fr]">
-      {open && (
-        <button type="button" aria-label="Close menu" className="fixed inset-0 z-40 bg-neutral/50 lg:hidden" onClick={() => setOpen(false)} />
-      )}
-      <aside
-        id="sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[16.5rem] flex-col overflow-y-auto bg-neutral text-neutral-content transition-transform lg:sticky lg:top-0 lg:h-dvh lg:visible lg:translate-x-0 ${open ? "visible translate-x-0" : "invisible -translate-x-full"}`}
-      >
-        <div className="flex h-16 shrink-0 items-center justify-between px-5">
+      <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto bg-neutral text-neutral-content lg:flex">
+        <div className="flex h-16 shrink-0 items-center px-5">
           <Logo light />
-          <button type="button" className="btn btn-square btn-ghost btn-sm lg:hidden" aria-label="Close menu" onClick={() => setOpen(false)}>
-            <X className="size-5" />
-          </button>
         </div>
         <nav aria-label="Dashboard" className="flex-1 px-3 py-4">
           <ul className="space-y-1">
@@ -85,7 +99,6 @@ export function DashboardShell({
                 <li key={path}>
                   <Link
                     href={base + path}
-                    onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={`flex items-center gap-3 rounded-field px-3 py-2.5 font-medium transition-colors ${active ? "bg-neutral-content text-neutral" : "hover:bg-neutral-content/10"}`}
                   >
@@ -98,7 +111,7 @@ export function DashboardShell({
           </ul>
         </nav>
         <div className="border-t border-neutral-content/15 p-4">
-          <Link href={`${base}/profile`} className="flex items-center gap-3" onClick={() => setOpen(false)}>
+          <Link href={`${base}/profile`} className="flex items-center gap-3">
             <Avatar name={user.name} image={user.image} />
             <span className="min-w-0">
               <span className="block truncate font-semibold">{user.name}</span>
@@ -108,30 +121,50 @@ export function DashboardShell({
         </div>
       </aside>
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8">
-          <button type="button" className="btn btn-square btn-ghost lg:hidden" aria-label="Open menu" aria-expanded={open} aria-controls="sidebar" onClick={() => setOpen(true)}>
-            <Menu className="size-5" />
-          </button>
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-base-300 bg-base-100 px-4 sm:px-6 lg:h-16 lg:px-8">
+          <Link href="/" className="lg:hidden" aria-label="PixelMart home">
+            <LogoMark />
+          </Link>
           <p className="truncate font-semibold">
-            <span className="capitalize">{role}</span>
-            <span className="hidden sm:inline"> dashboard</span>
+            <span className="capitalize">{role}</span> dashboard
           </p>
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <Link href="/explore" className="btn btn-ghost btn-sm">
               Visit shop
             </Link>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={logout}>
+            <button type="button" className="btn btn-ghost btn-sm max-lg:hidden" onClick={logout}>
               <LogOut className="size-4" />
-              <span className="sr-only sm:not-sr-only">Logout</span>
+              Logout
             </button>
           </div>
         </header>
-        <main className="flex-1 px-4 py-8 sm:px-6 lg:px-8">
+        <main className="flex-1 px-4 py-6 sm:px-6 lg:py-8 lg:px-8">
           <div key={pathname} className="page-in">
             {children}
           </div>
         </main>
       </div>
+      <TabBar
+        tabs={quick[role].map(({ path, label }) => ({ href: base + path, label, icon: iconOf(path) }))}
+        more={menus[role]
+          .filter(([path]) => !quick[role].some((item) => item.path === path))
+          .map(([path, label, icon]) => ({ href: base + path, label, icon }))}
+        title={user.name}
+        isActive={(href) => href === base + (current?.[0] ?? " ")}
+      >
+        {(close) => (
+          <button
+            type="button"
+            className="btn btn-outline mt-4 w-full"
+            onClick={() => {
+              close();
+              void logout();
+            }}
+          >
+            <LogOut className="size-4" /> Logout
+          </button>
+        )}
+      </TabBar>
     </div>
   );
 }
