@@ -13,7 +13,11 @@ const client = (globalForMongo.mongo ??= new MongoClient(
 ));
 const db = client.db(process.env.DB_NAME || "pixelmart");
 
-const baseURL = (process.env.BETTER_AUTH_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+// Vercel provides the production domain, so BETTER_AUTH_URL is only needed for another domain.
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const baseURL = (
+  process.env.BETTER_AUTH_URL || (vercelDomain ? `https://${vercelDomain}` : "http://localhost:3000")
+).replace(/\/+$/, "");
 const googleId = process.env.GOOGLE_CLIENT_ID;
 const googleSecret = process.env.GOOGLE_CLIENT_SECRET;
 
