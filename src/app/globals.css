@@ -116,3 +116,10 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* daisyUI limits fields to 20rem. Here the layout decides, and a width class still wins. */
+@layer utilities {
+  :where(.input, .select, .textarea) {
+    width: 100%;
+  }
+}

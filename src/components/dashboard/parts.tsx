@@ -157,7 +157,7 @@ export function DataTable<T extends { _id: string }>({
       ) : (
         <>
           <div className="panel overflow-x-auto" aria-busy={isPending || isPlaceholderData}>
-            <table className={`table ${isPlaceholderData ? "opacity-60" : ""}`}>
+            <table className={`table [&_td]:px-3 [&_th]:px-3 ${isPlaceholderData ? "opacity-60" : ""}`}>
               <thead>
                 <tr>
                   {columns.map((column) => (
