@@ -21,7 +21,7 @@ export function SearchBox({
     <form
       role="search"
       action="/explore"
-      className="flex w-full items-center gap-2 rounded-box border border-[#a39c8b] bg-base-100 p-1.5 pl-4 focus-within:border-primary"
+      className="flex w-full items-center gap-2 rounded-box border border-[#a39c8b] bg-base-100 p-1.5 pl-4 text-base-content focus-within:border-primary"
       onSubmit={(event) => {
         event.preventDefault();
         const term = String(new FormData(event.currentTarget).get("search") ?? "").trim();
