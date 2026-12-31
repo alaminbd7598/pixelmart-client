@@ -255,6 +255,9 @@
     --h: max(1.9rem, 6cqw);
     --d: 20cqw;
   }
+  .shelf-board .face-front {
+    box-shadow: 0 0 0 1px #f1e6cf;
+  }
   .shelf-label {
     position: absolute;
     inset: 100% -8% auto;
