@@ -104,7 +104,7 @@ export function CheckoutView({ productId, email }: { productId?: string; email: 
           {busy ? "Opening secure payment…" : `Pay ${money(quote.data.total)}`}
         </button>
         <p className="muted mt-4 text-pretty text-sm">
-          You pay on Stripe&apos;s secure page. The receipt goes to {email}.
+          You pay by card on Stripe&apos;s secure page as {email}.
         </p>
       </section>
     </div>

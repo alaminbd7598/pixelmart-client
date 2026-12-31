@@ -5,12 +5,12 @@ import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { DownloadButton } from "./download-button";
-import { LineItem, OrderSummary } from "./order-summary";
 import { Empty } from "@/components/ui/misc";
 import { PageLoader } from "@/components/ui/page-loader";
 import { api, errorText } from "@/lib/api";
 import type { Order } from "@/lib/types";
+import { DownloadButton } from "./download-button";
+import { LineItem, OrderSummary } from "./order-summary";
 
 /** Success is shown only after Express has checked the payment with Stripe. */
 export function PaymentResult({ sessionId }: { sessionId: string }) {
@@ -55,7 +55,7 @@ export function PaymentResult({ sessionId }: { sessionId: string }) {
       </div>
     );
   }
-  if (status === "pending" && !order.isFetching && !order.isRefetching && order.dataUpdatedAt) {
+  if (status === "pending") {
     return <PageLoader label="Your bank is still confirming the payment. This page updates by itself" />;
   }
   if (!order.data || status !== "completed") return <PageLoader label="Checking your payment with Stripe" />;
