@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Discover, buy and download website templates, UI kits, code, graphics, e-books and slides made by independent creators.",
 };
 
-export const viewport: Viewport = { themeColor: "#15482f" };
+export const viewport: Viewport = { themeColor: "#15482f", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
