@@ -485,6 +485,8 @@
 
 @media (max-width: 39.99rem) {
   .swipe-row {
+    /* Keeps the hidden labels of the cards inside the row, or they widen the page. */
+    position: relative;
     display: flex;
     margin-inline: -1rem;
     padding: 0 1rem 0.5rem;
