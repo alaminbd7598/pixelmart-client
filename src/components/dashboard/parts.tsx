@@ -10,7 +10,7 @@ import type { Paged } from "@/lib/types";
 
 export function PageTitle({ title, text, children }: { title: string; text?: string; children?: React.ReactNode }) {
   return (
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-5 flex flex-wrap lg:mb-7 items-end justify-between gap-4">
       <div>
         <h1 className="text-2xl font-bold lg:text-3xl">{title}</h1>
         {text && <p className="muted mt-1.5 max-w-2xl text-pretty">{text}</p>}
@@ -115,7 +115,7 @@ export function TableSearch({ label, value, onSearch }: { label: string; value: 
 
 export function FilterSelect({ label, value, options, onChange }: { label: string; value: string; options: { value: string; label: string }[]; onChange: (value: string) => void }) {
   return (
-    <select aria-label={label} className="select w-full sm:w-48" value={value} onChange={(event) => onChange(event.target.value)}>
+    <select aria-label={label} className="select min-w-0 flex-1 basis-32 sm:flex-none sm:basis-48" value={value} onChange={(event) => onChange(event.target.value)}>
       <option value="">{label}</option>
       {options.map((option) => (
         <option key={option.value} value={option.value}>
@@ -156,8 +156,8 @@ export function DataTable<T extends { _id: string }>({
         <LoadError error={error} retry={() => void refetch()} />
       ) : (
         <>
-          <div className="panel overflow-x-auto" aria-busy={isPending || isPlaceholderData}>
-            <table className={`table [&_td]:px-3 [&_th]:px-3 ${isPlaceholderData ? "opacity-60" : ""}`}>
+          <div className="stack-panel overflow-x-auto" aria-busy={isPending || isPlaceholderData}>
+            <table className={`table stack-table [&_td]:px-3 [&_th]:px-3 ${isPlaceholderData ? "opacity-60" : ""}`}>
               <thead>
                 <tr>
                   {columns.map((column) => (
@@ -179,7 +179,7 @@ export function DataTable<T extends { _id: string }>({
                 {data?.items.map((row) => (
                   <tr key={row._id} className="hover:bg-base-200/60">
                     {columns.map((column) => (
-                      <td key={column.head} className={column.align === "right" ? "text-right tabular-nums" : ""}>
+                      <td key={column.head} data-label={column.head} className={column.align === "right" ? "text-right tabular-nums" : ""}>
                         {column.cell(row)}
                       </td>
                     ))}
@@ -204,7 +204,7 @@ export function DataTable<T extends { _id: string }>({
 
 export function Thumb({ src, name, sub }: { src: string; name: string; sub?: string }) {
   return (
-    <span className="flex min-w-52 items-center gap-3">
+    <span className="flex items-center md:min-w-52 gap-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt="" loading="lazy" className="aspect-[4/3] w-14 shrink-0 rounded object-cover" />
       <span>
