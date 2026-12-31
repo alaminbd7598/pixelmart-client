@@ -1,4 +1,5 @@
 import "server-only";
+import { getSessionCookie } from "better-auth/cookies";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
@@ -9,6 +10,8 @@ import type { Role } from "./types";
 export const getSession = cache(async () => {
   // headers() comes first: it tells Next.js during the build that this page is not static.
   const requestHeaders = await headers();
+  // Guests have no session cookie, so their pages do not wait for the database.
+  if (!getSessionCookie(requestHeaders)) return null;
   await databaseReady();
   return auth.api.getSession({ headers: requestHeaders });
 });
