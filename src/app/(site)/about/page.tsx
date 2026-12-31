@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArtTile } from "@/components/home/asset-art";
+import { ArtGroup } from "@/components/home/asset-art";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -30,17 +30,14 @@ export default function AboutPage() {
             Explore Products
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-4" aria-hidden="true">
-          <ArtTile kind="ebook" className="aspect-square" />
-          <ArtTile kind="code" className="aspect-square" />
-        </div>
+        <ArtGroup kinds={["ebook", "code"]} />
       </div>
       <div className="border-t border-base-300 bg-base-100">
         <div className="shell section">
           <h2 className="heading">What we hold on to</h2>
           <ul className="mt-10 grid gap-10 lg:grid-cols-3">
             {principles.map((item) => (
-              <li key={item.title}>
+              <li key={item.title} className="tip-in">
                 <h3 className="text-xl font-bold">{item.title}</h3>
                 <p className="muted mt-2 text-pretty leading-relaxed">{item.text}</p>
               </li>
