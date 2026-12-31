@@ -2,11 +2,16 @@ import "server-only";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import { auth } from "./auth";
+import { auth, databaseReady } from "./auth";
 import { loginUrl } from "./format";
 import type { Role } from "./types";
 
-export const getSession = cache(async () => auth.api.getSession({ headers: await headers() }));
+export const getSession = cache(async () => {
+  // headers() comes first: it tells Next.js during the build that this page is not static.
+  const requestHeaders = await headers();
+  await databaseReady();
+  return auth.api.getSession({ headers: requestHeaders });
+});
 
 /**
  * Used by every private page. The session is read on the server before anything renders,

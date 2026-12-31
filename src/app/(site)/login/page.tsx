@@ -14,14 +14,19 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const session = await getSession();
   if (session) redirect(next ?? `/dashboard/${session.user.role}`);
   return (
-    <AuthShell title="Login" text="Pick up where you left off: your cart, purchases and downloads are waiting.">
+    <AuthShell
+      title="Login"
+      text="Pick up where you left off: your cart, purchases and downloads are waiting."
+    >
       <LoginForm
         next={next}
         google={googleEnabled}
         problem={
-          query.error
-            ? "Google login did not work. The account may be blocked, or the login was cancelled."
-            : undefined
+          query.error === "account_not_linked"
+            ? "This email already has a PixelMart password. Log in with that email and password instead."
+            : query.error
+              ? "Google login did not work. The account may be blocked, or the login was cancelled."
+              : undefined
         }
       />
     </AuthShell>

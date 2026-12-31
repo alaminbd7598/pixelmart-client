@@ -21,6 +21,22 @@ const baseURL = (
 const googleId = process.env.GOOGLE_CLIENT_ID;
 const googleSecret = process.env.GOOGLE_CLIENT_SECRET;
 
+/**
+ * Run before anything that reads the session. When a first connection fails (a sleeping
+ * function can wake up in the middle of it), the driver keeps the closed connection and every
+ * later query fails. connect() returns at once when connected and opens a new one otherwise.
+ */
+export async function databaseReady() {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await client.connect();
+      return;
+    } catch (error) {
+      if (attempt === 3) throw error;
+    }
+  }
+}
+
 export const googleEnabled = Boolean(googleId && googleSecret);
 
 export const auth = betterAuth({
